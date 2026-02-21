@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.sau.cr.controller.MainController">
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Müşteri Yönetimi" fx:id="customerTab">
+                    <fx:include source="customer-view.fxml"/>
+                </Tab>
+                <Tab text="Hesap Yönetimi" fx:id="accountTab">
+                    <fx:include source="account-view.fxml"/>
+                </Tab>
+                <Tab text="İşlem Geçmişi" fx:id="transactionTab">
+                    <fx:include source="transaction-view.fxml"/>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

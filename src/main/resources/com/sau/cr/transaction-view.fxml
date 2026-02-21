@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Priority?>
+
+<VBox spacing="10" style="-fx-padding: 15;" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sau.cr.controller.TransactionController" minHeight="0">
+
+    <Label text="İşlem Yönetimi" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10" style="-fx-border-color: #cccccc; -fx-border-width: 1; -fx-padding: 10;">
+        <Label text="İşlem ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="transactionIdField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Hesap ID:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="accountIdField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="İşlem Türü:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="transactionTypeCombo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Tutar:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="amountField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Açıklama:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="descriptionField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="İşlem Ekle" onAction="#addTransaction" style="-fx-padding: 8px 20px;"/>
+        <Button text="Hesap İşlemleri" onAction="#searchTransactions" style="-fx-padding: 8px 20px;"/>
+        <Button text="Sil" onAction="#deleteTransaction" style="-fx-padding: 8px 20px;"/>
+    </HBox>
+
+    <Label text="İşlem Geçmişi" style="-fx-font-weight: bold;"/>
+
+    <TableView fx:id="transactionTable" prefHeight="100" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="50"/>
+            <TableColumn text="Hesap ID" prefWidth="80"/>
+            <TableColumn text="Türü" prefWidth="100"/>
+            <TableColumn text="Tutar" prefWidth="80"/>
+            <TableColumn text="Tarih" prefWidth="100"/>
+            <TableColumn text="Açıklama" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

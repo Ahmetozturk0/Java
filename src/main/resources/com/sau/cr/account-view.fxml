@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Priority?>
+
+<VBox spacing="10" style="-fx-padding: 15;" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sau.cr.controller.AccountController" minHeight="0">
+
+    <Label text="Hesap Yönetimi" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10" style="-fx-border-color: #cccccc; -fx-border-width: 1; -fx-padding: 10;">
+        <Label text="Hesap ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="accountIdField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Müşteri ID:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="customerIdField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Hesap Numarası:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="accountNumberField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Bakiye:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="balanceField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Hesap Aç" onAction="#createAccount" style="-fx-padding: 8px 20px;"/>
+        <Button text="Güncelle" onAction="#updateAccount" style="-fx-padding: 8px 20px;"/>
+        <Button text="Sil" onAction="#deleteAccount" style="-fx-padding: 8px 20px;"/>
+        <Button text="Müşteri Hesapları" onAction="#searchCustomerAccounts" style="-fx-padding: 8px 20px;"/>
+    </HBox>
+
+    <Label text="Hesap Listesi" style="-fx-font-weight: bold;"/>
+
+    <TableView fx:id="accountTable" prefHeight="100" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="50"/>
+            <TableColumn text="Müşteri ID" prefWidth="80"/>
+            <TableColumn text="Hesap No" prefWidth="150"/>
+            <TableColumn text="Bakiye" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>

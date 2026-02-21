@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="210.0" prefWidth="340.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sau.cr.controller.MainController">
+  <tabs>
+    <Tab text="Car">
+      <content>
+        <fx:include source="car.fxml" />
+      </content>
+    </Tab>
+    <Tab text="Customer">
+      <content>
+        <fx:include source="customer.fxml" />
+      </content>
+    </Tab>
+      <Tab text="Rental">
+         <content>
+           <fx:include source="rental.fxml" />
+         </content>
+      </Tab>
+  </tabs>
+</TabPane>
